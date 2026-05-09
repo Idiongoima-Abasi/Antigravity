@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="CU Shuttle – Book campus shuttles and pay seamlessly with your student wallet at Covenant University." />
+    <title>CU Shuttle | Covenant University Transport</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ===== SPLASH / AUTH SCREEN ===== -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-bg">
+            <div class="auth-blob blob-1"></div>
+            <div class="auth-blob blob-2"></div>
+            <div class="auth-blob blob-3"></div>
+        </div>
+        <div class="auth-card">
+            <div class="brand">
+                <div class="brand-icon">🚌</div>
+                <h1 class="brand-name">CU Shuttle</h1>
+                <p class="brand-tagline">Covenant University's smart ride system</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="login-tab" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab" id="register-tab" onclick="switchAuthTab('register')">Register</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="field-group">
+                    <label for="login-matric">Matric Number</label>
+                    <input id="login-matric" type="text" placeholder="e.g. 19CK018890" required />
+                </div>
+                <div class="field-group">
+                    <label for="login-pin">PIN</label>
+                    <input id="login-pin" type="password" placeholder="4-digit PIN" maxlength="4" required />
+                </div>
+                <button type="submit" class="btn-primary btn-full">Sign In →</button>
+                <p class="auth-hint">Demo: matric <strong>19CK018890</strong>, PIN <strong>1234</strong></p>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="field-group">
+                    <label for="reg-name">Full Name</label>
+                    <input id="reg-name" type="text" placeholder="e.g. Adeola Taiwo" required />
+                </div>
+                <div class="field-group">
+                    <label for="reg-matric">Matric Number</label>
+                    <input id="reg-matric" type="text" placeholder="e.g. 22CA034567" required />
+                </div>
+                <div class="field-group">
+                    <label for="reg-dept">Department</label>
+                    <select id="reg-dept" required>
+                        <option value="" disabled selected>Select Department</option>
+                        <option>Computer Science</option>
+                        <option>Engineering</option>
+                        <option>Business Administration</option>
+                        <option>Architecture</option>
+                        <option>Medicine & Surgery</option>
+                        <option>Law</option>
+                        <option>Mass Communication</option>
+                        <option>Information & Communication Science</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="reg-pin">Create PIN</label>
+                    <input id="reg-pin" type="password" placeholder="4-digit PIN" maxlength="4" required />
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Account →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="app-screen" class="screen">
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" id="nav-home" onclick="navigate('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" id="nav-book" onclick="navigate('book')">
+                <span class="nav-icon">🚌</span>
+                <span class="nav-label">Book</span>
+            </button>
+            <button class="nav-item" id="nav-wallet" onclick="navigate('wallet')">
+                <span class="nav-icon">💳</span>
+                <span class="nav-label">Wallet</span>
+            </button>
+            <button class="nav-item" id="nav-trips" onclick="navigate('trips')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">My Trips</span>
+            </button>
+        </nav>
+
+        <!-- ========== HOME PAGE ========== -->
+        <div id="page-home" class="page active">
+            <div class="page-scroll">
+                <header class="home-header">
+                    <div class="header-left">
+                        <p class="greeting" id="greeting-text">Good morning 👋</p>
+                        <h2 class="student-name" id="student-name-display">Adeola Taiwo</h2>
+                    </div>
+                    <div class="avatar" id="home-avatar">AT</div>
+                </header>
+
+                <!-- WALLET CARD MINI -->
+                <div class="wallet-hero" onclick="navigate('wallet')">
+                    <div class="wallet-hero-inner">
+                        <div class="wallet-chip">💳 CU Wallet</div>
+                        <p class="wallet-balance-label">Available Balance</p>
+                        <h3 class="wallet-balance-amount" id="home-balance">₦0.00</h3>
+                        <p class="wallet-cta">Tap to top up →</p>
+                    </div>
+                    <div class="wallet-deco"></div>
+                </div>
+
+                <!-- QUICK ROUTES -->
+                <section class="section">
+                    <div class="section-header">
+                        <h3 class="section-title">Quick Routes</h3>
+                        <button class="section-link" onclick="navigate('book')">Book Now</button>
+                    </div>
+                    <div class="route-cards">
+                        <div class="route-card" onclick="quickBook('Main Gate','Chapel')">
+                            <div class="route-icon">🏛️</div>
+                            <div class="route-info">
+                                <p class="route-from">Main Gate</p>
+                                <p class="route-arrow">→</p>
+                                <p class="route-to">Chapel</p>
+                            </div>
+                            <p class="route-fare">₦100</p>
+                        </div>
+                        <div class="route-card" onclick="quickBook('Chapel','Halls')">
+                            <div class="route-icon">🏠</div>
+                            <div class="route-info">
+                                <p class="route-from">Chapel</p>
+                                <p class="route-arrow">→</p>
+                                <p class="route-to">Halls</p>
+                            </div>
+                            <p class="route-fare">₦150</p>
+                        </div>
+                        <div class="route-card" onclick="quickBook('Library','Sports Complex')">
+                            <div class="route-icon">📚</div>
+                            <div class="route-info">
+                                <p class="route-from">Library</p>
+                                <p class="route-arrow">→</p>
+                                <p class="route-to">Sports Complex</p>
+                            </div>
+                            <p class="route-fare">₦100</p>
+                        </div>
+                        <div class="route-card" onclick="quickBook('Main Gate','Engineering')">
+                            <div class="route-icon">⚙️</div>
+                            <div class="route-info">
+                                <p class="route-from">Main Gate</p>
+                                <p class="route-arrow">→</p>
+                                <p class="route-to">Engineering</p>
+                            </div>
+                            <p class="route-fare">₦200</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ACTIVE BOOKING -->
+                <section class="section" id="active-booking-section" style="display:none">
+                    <h3 class="section-title">Active Booking</h3>
+                    <div class="active-trip-card" id="active-trip-card">
+                        <div class="trip-status-dot"></div>
+                        <div class="trip-detail">
+                            <p class="trip-route-label" id="active-trip-route">Main Gate → Chapel</p>
+                            <p class="trip-meta" id="active-trip-meta">Shuttle #CU-07 · Arriving in ~3 min</p>
+                        </div>
+                        <div class="trip-badge">EN ROUTE</div>
+                    </div>
+                </section>
+
+                <!-- ANNOUNCEMENTS -->
+                <section class="section">
+                    <h3 class="section-title">Campus Updates</h3>
+                    <div class="notice-list">
+                        <div class="notice-card">
+                            <span class="notice-dot urgent"></span>
+                            <div>
+                                <p class="notice-title">Chapel Service Shuttle</p>
+                                <p class="notice-body">Extra shuttles running Friday 7–9am for chapel service.</p>
+                            </div>
+                        </div>
+                        <div class="notice-card">
+                            <span class="notice-dot info"></span>
+                            <div>
+                                <p class="notice-title">Fare Update</p>
+                                <p class="notice-body">Long-route fares remain subsidized for 2025/2026 session.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ========== BOOKING PAGE ========== -->
+        <div id="page-book" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2 class="page-title">Book a Shuttle</h2>
+                    <p class="page-subtitle">Choose your route and seat</p>
+                </div>
+
+                <form id="booking-form" onsubmit="handleBooking(event)">
+                    <div class="card form-card">
+                        <div class="field-group">
+                            <label for="pickup">Pickup Stop</label>
+                            <select id="pickup" required onchange="updateFare()">
+                                <option value="" disabled selected>Select pickup</option>
+                                <option>Main Gate</option>
+                                <option>Chapel</option>
+                                <option>Library</option>
+                                <option>Engineering Block</option>
+                                <option>CST Block</option>
+                                <option>Halls of Residence</option>
+                                <option>Sports Complex</option>
+                                <option>Medical Centre</option>
+                            </select>
+                        </div>
+
+                        <div class="swap-row">
+                            <div class="swap-line"></div>
+                            <button type="button" class="swap-btn" onclick="swapLocations()" title="Swap">⇅</button>
+                            <div class="swap-line"></div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="dropoff">Drop-off Stop</label>
+                            <select id="dropoff" required onchange="updateFare()">
+                                <option value="" disabled selected>Select destination</option>
+                                <option>Main Gate</option>
+                                <option>Chapel</option>
+                                <option>Library</option>
+                                <option>Engineering Block</option>
+                                <option>CST Block</option>
+                                <option>Halls of Residence</option>
+                                <option>Sports Complex</option>
+                                <option>Medical Centre</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="ride-time">Departure Time</label>
+                            <input id="ride-time" type="time" required />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="seats">Number of Seats</label>
+                            <div class="seat-picker">
+                                <button type="button" class="seat-btn" onclick="adjustSeats(-1)">−</button>
+                                <span id="seat-count">1</span>
+                                <button type="button" class="seat-btn" onclick="adjustSeats(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FARE SUMMARY -->
+                    <div class="card fare-summary" id="fare-summary">
+                        <div class="fare-row">
+                            <span>Base fare</span>
+                            <span id="fare-base">₦0</span>
+                        </div>
+                        <div class="fare-row">
+                            <span>Seats</span>
+                            <span id="fare-seats">× 1</span>
+                        </div>
+                        <div class="fare-divider"></div>
+                        <div class="fare-row fare-total">
+                            <span>Total</span>
+                            <span id="fare-total">₦0</span>
+                        </div>
+                        <div class="fare-row fare-wallet">
+                            <span>Wallet Balance</span>
+                            <span id="fare-wallet-bal" class="green">₦0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- SHUTTLE TIMES -->
+                    <div class="card shuttle-times-card">
+                        <h4 class="card-label">Next Available Shuttles</h4>
+                        <div class="shuttle-list" id="shuttle-list">
+                            <div class="shuttle-row selected">
+                                <div class="shuttle-number">CU-03</div>
+                                <div class="shuttle-info">
+                                    <p class="shuttle-time">Now — 2 seats left</p>
+                                    <p class="shuttle-capacity">🟢 Available</p>
+                                </div>
+                                <div class="shuttle-tag">Soonest</div>
+                            </div>
+                            <div class="shuttle-row">
+                                <div class="shuttle-number">CU-07</div>
+                                <div class="shuttle-info">
+                                    <p class="shuttle-time">+12 min — 6 seats left</p>
+                                    <p class="shuttle-capacity">🟢 Available</p>
+                                </div>
+                            </div>
+                            <div class="shuttle-row">
+                                <div class="shuttle-number">CU-11</div>
+                                <div class="shuttle-info">
+                                    <p class="shuttle-time">+25 min — Full</p>
+                                    <p class="shuttle-capacity">🔴 Full</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full" id="book-btn">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== WALLET PAGE ========== -->
+        <div id="page-wallet" class="page">
+            <div class="page-scroll">
+                <div class="wallet-full-card">
+                    <div class="wallet-blobs">
+                        <div class="w-blob w-blob-1"></div>
+                        <div class="w-blob w-blob-2"></div>
+                    </div>
+                    <div class="wallet-top">
+                        <p class="wallet-tag">🎓 Student Wallet</p>
+                        <p class="wallet-matric" id="wallet-matric-display">19CK018890</p>
+                    </div>
+                    <p class="wallet-label">Total Balance</p>
+                    <h2 class="wallet-big-balance" id="wallet-big-balance">₦0.00</h2>
+                    <p class="wallet-name-display" id="wallet-name-display">Adeola Taiwo</p>
+                </div>
+
+                <!-- QUICK TOPUP ACTIONS -->
+                <div class="card">
+                    <h4 class="card-label">Top Up Wallet</h4>
+                    <div class="topup-amounts">
+                        <button class="amount-chip" onclick="selectAmount(500)">₦500</button>
+                        <button class="amount-chip" onclick="selectAmount(1000)">₦1,000</button>
+                        <button class="amount-chip" onclick="selectAmount(2000)">₦2,000</button>
+                        <button class="amount-chip" onclick="selectAmount(5000)">₦5,000</button>
+                    </div>
+                    <div class="field-group" style="margin-top:12px;">
+                        <label for="custom-amount">Or enter custom amount</label>
+                        <input id="custom-amount" type="number" placeholder="₦ 0.00" min="100" step="50" />
+                    </div>
+                    <button class="btn-primary btn-full" id="topup-btn" onclick="handleTopup()">Add Money →</button>
+                </div>
+
+                <!-- TRANSACTION HISTORY -->
+                <div class="card">
+                    <h4 class="card-label">Transaction History</h4>
+                    <div class="txn-list" id="txn-list">
+                        <p class="empty-state">No transactions yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== MY TRIPS PAGE ========== -->
+        <div id="page-trips" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2 class="page-title">My Trips</h2>
+                    <p class="page-subtitle">Your booking history</p>
+                </div>
+                <div id="trips-list" class="trips-list">
+                    <div class="empty-illustration">
+                        <div class="empty-icon">🚌</div>
+                        <p class="empty-title">No trips yet</p>
+                        <p class="empty-body">Book your first shuttle ride and it'll appear here.</p>
+                        <button class="btn-primary" onclick="navigate('book')">Book a Ride</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== BOOKING CONFIRMATION MODAL ===== -->
+    <div id="confirm-modal" class="modal-overlay" onclick="closeModal('confirm-modal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-icon success-icon">✅</div>
+            <h3 class="modal-title">Booking Confirmed!</h3>
+            <div class="modal-detail" id="modal-detail-content"></div>
+            <button class="btn-primary btn-full" onclick="closeModal('confirm-modal')">Done</button>
+        </div>
+    </div>
+
+    <!-- ===== TOPUP SUCCESS MODAL ===== -->
+    <div id="topup-modal" class="modal-overlay" onclick="closeModal('topup-modal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-icon success-icon">🎉</div>
+            <h3 class="modal-title">Top-up Successful!</h3>
+            <p class="modal-body" id="topup-modal-body">₦1,000 added to your wallet.</p>
+            <button class="btn-primary btn-full" onclick="closeModal('topup-modal')">Great!</button>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
